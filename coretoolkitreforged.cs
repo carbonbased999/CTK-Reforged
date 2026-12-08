@@ -1,8 +1,13 @@
-﻿void CTK()
+// Core Tool Kit Reforged
+
+void CTKR(string username)
 {
+    // Account notes file
+    string notesFile = "notes_" + username + ".txt";
+
     while (true)
     {
-        Console.WriteLine("Enter a command, Available: calculator, exit");
+        Console.WriteLine("Enter a command, Available: calculator, notetaker, notelister, exit");
         string command = Console.ReadLine().ToLower();
 
         // Calculator tool
@@ -26,6 +31,37 @@
             Console.WriteLine("Their sum is " + sum);
         }
 
+        // Note tool
+        if (command == "notetaker")
+        {
+            // Note creation
+            Console.WriteLine("Enter a note: ");
+            string note = Console.ReadLine();
+
+            // Save note
+            File.AppendAllText(notesFile, note + Environment.NewLine);
+            Console.WriteLine("Note saved!");
+        }
+
+        // Note lister
+        if (command == "notelister")
+        {
+            // Check notes
+            if (File.Exists(notesFile))
+            {
+                // Load notes
+                string notes = File.ReadAllText(notesFile);
+
+                // Show notes
+                Console.WriteLine("Your notes:");
+                Console.WriteLine(notes);
+            }
+            else
+            {
+                Console.WriteLine("No notes found.");
+            }
+        }
+
         // Exit
         if (command == "exit")
         {
@@ -39,7 +75,7 @@
 Console.WriteLine("Welcome to CTK Reforged! Login or register? ");
 string loginorregister = Console.ReadLine().ToLower();
 
-
+// Register
 if (loginorregister == "register")
 {
     // Username creation
@@ -50,15 +86,16 @@ if (loginorregister == "register")
     Console.WriteLine("Enter a password: ");
     string password = Console.ReadLine();
 
-    // Save credentials in username:password format
+    // Save credentials
     File.AppendAllText("credentials.txt", username + ":" + password + Environment.NewLine);
 
     Console.WriteLine("Account registered!");
 
-    // Start CTK
-    CTK();
+    // Start CTKR
+    CTKR(username);
 }
 
+// Login
 if (loginorregister == "login")
 {
     // Check if credentials exist
@@ -99,7 +136,9 @@ if (loginorregister == "login")
         if (loginSuccess)
         {
             Console.WriteLine("Login successful!");
-            CTK();
+
+            // Start CTKR
+            CTKR(storedusername);
         }
         else
         {
